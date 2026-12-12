@@ -1,0 +1,71 @@
+{
+  "backbone": "DeepSeek-V4-Flash-0731",
+  "metrics": ["precision", "recall", "f1", "mcc"],
+  "prediction_contract": {
+    "path": "experiment_data/reposvul_experiment/predictions/<method>/<split>.jsonl",
+    "fields": {
+      "id": "ReposVul cve_id or normalized index",
+      "pred": "0 or 1",
+      "score": "optional decision score",
+      "label": "ground-truth label, when available"
+    }
+  },
+  "methods": [
+    {
+      "name": "LineVul",
+      "type": "fine-tuned",
+      "paper": "Fu and Tantithamthavorn, LineVul, MSR 2022",
+      "repository": "https://github.com/awsm-research/LineVul",
+      "input": "target function with repository dependencies treated as one input",
+      "notes": "Fine-tune on the ReposVul training split; evaluate on the time-split test set."
+    },
+    {
+      "name": "PDBERT",
+      "type": "fine-tuned",
+      "paper": "Liu et al., PDBERT, ICSE 2024",
+      "repository": "TBD",
+      "input": "target function with repository dependencies",
+      "notes": "Pre-train or load the published checkpoint, fine-tune on ReposVul."
+    },
+    {
+      "name": "GRACE",
+      "type": "LLM + graph retrieval",
+      "paper": "Lu et al., GRACE, JSS 2024",
+      "repository": "TBD",
+      "input": "target function with graph-structured repository context",
+      "notes": "Use the same backbone and retrieval pool as CAVe."
+    },
+    {
+      "name": "Vul-RAG",
+      "type": "LLM + retrieval",
+      "paper": "Du et al., Vul-RAG, 2024",
+      "repository": "TBD",
+      "input": "target function with retrieved vulnerability knowledge",
+      "notes": "Rebuild the knowledge base from the training split only; no test leakage."
+    },
+    {
+      "name": "VulAgent",
+      "type": "LLM multi-agent",
+      "paper": "Wang et al., VulAgent, ACL Findings 2026",
+      "repository": "TBD",
+      "input": "target function with repository context",
+      "notes": "Use the same backbone and test split."
+    },
+    {
+      "name": "VulEval",
+      "type": "LLM + dependency retrieval",
+      "paper": "Wen et al., VulEval, TSE 2026",
+      "repository": "TBD",
+      "input": "target function with retrieved vulnerability-related dependencies",
+      "notes": "Use the same retrieval pool and backbone."
+    },
+    {
+      "name": "Zero-Shot",
+      "type": "LLM base prompt",
+      "paper": "Same-backbone control",
+      "repository": "local",
+      "input": "target function with repository context",
+      "notes": "Required control for separating the LLM backbone effect from the CAVe pipeline effect."
+    }
+  ]
+}
